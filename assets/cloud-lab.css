@@ -1,0 +1,47 @@
+/* Scoped to the Cloud Computing Lab page; uses the site's existing theme variables. */
+.cloud-lab .experiment-main { min-width: 0; }
+.cloud-lab .card, .cloud-lab-list .card { padding: 18px 20px; }
+.cloud-lab .experiment-sidebar { align-self: start; }
+.cl-section { scroll-margin-top: 100px; }
+.cl-section > summary { cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.cl-section > summary::before { content: '▸'; color: var(--cyan); }
+.cl-section[open] > summary::before { content: '▾'; }
+.cl-section > summary h2 { margin: 0; }
+.cl-section li { margin-bottom: 6px; }
+.cl-section p, .cl-section li { line-height: 1.65; }
+.cl-block { margin-top: 18px; }
+.cl-step-hidden { display: none; }
+.cl-figure { margin: 14px 0; text-align: center; }
+.cl-figure figcaption, .cl-lightbox figcaption { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+.cl-zoom { display: inline-block; max-width: 100%; padding: 0; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: #f8f7ff; cursor: zoom-in; }
+.cl-zoom img { width: 100%; height: auto; }
+.cl-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.cl-notice { border-left: 3px solid var(--pink); padding-left: 12px; }
+.cl-date input { margin-left: 8px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: transparent; color: var(--text); }
+.cl-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.cl-qa { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 10px; }
+.cl-qa summary { cursor: pointer; font-weight: 600; }
+button.pill { cursor: pointer; font-family: inherit; }
+.cl-lightbox { margin: 0; max-width: min(1100px, 96vw); max-height: 92vh; overflow: auto; text-align: center; }
+.cl-lightbox img { width: auto; max-width: 100%; max-height: 78vh; margin: 10px auto 0; background: #f8f7ff; border-radius: 10px; min-width: min(700px, 92vw); object-fit: contain; }
+.cl-printonly { display: none; }
+
+@media print {
+  @page { margin: 14mm; }
+  html:has(.cloud-lab) { color-scheme: light !important; background: #fff !important; }
+  body:has(.cloud-lab), body:has(.cloud-lab) .theme-shell { background: #fff !important; min-height: 0; }
+  body:has(.cloud-lab) :is(.topbar, .sidebar, .backdrop, .ambient-orbs, .flow-background, .cursor-glow, .cursor-dot, .cursor-ring) { display: none !important; }
+  body:has(.cloud-lab) .content { margin: 0 !important; padding: 0 !important; max-width: none !important; width: auto !important; }
+  .cloud-lab, .cloud-lab * { color: #111 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; backdrop-filter: none !important; -webkit-text-fill-color: #111 !important; }
+  .cloud-lab *::before, .cloud-lab *::after { display: none !important; }
+  .cloud-lab .experiment-layout, .cloud-lab .experiment-main { display: block; }
+  .cloud-lab .card { border: 0; border-radius: 0; padding: 0; margin: 0 0 14px; overflow: visible; transform: none; }
+  .cloud-lab .cl-noprint { display: none !important; }
+  .cloud-lab .cl-step-hidden { display: block; }
+  .cloud-lab .cl-printonly { display: block; }
+  .cloud-lab .cl-written { min-height: 70px; border: 1px solid #999; border-radius: 6px; padding: 8px; white-space: pre-wrap; }
+  .cloud-lab .cl-figure { break-inside: avoid; }
+  .cloud-lab .cl-figure img { max-height: 95mm; width: auto; max-width: 100%; margin: 0 auto; }
+  .cloud-lab h2, .cloud-lab h3 { break-after: avoid; }
+  .cloud-lab .cl-qa { border: 0; padding: 0; break-inside: avoid; }
+}
