@@ -1,6 +1,6 @@
 /* Scoped to the Cloud Computing Lab page; uses the site's existing theme variables. */
 .cloud-lab .experiment-main { min-width: 0; }
-.cloud-lab .card, .cloud-lab-list .card { padding: 18px 20px; }
+.cloud-lab .card { padding: 18px 20px; }
 .cloud-lab .experiment-sidebar { align-self: start; }
 .cl-section { scroll-margin-top: 100px; }
 .cl-section > summary { cursor: pointer; display: flex; align-items: center; gap: 10px; }
