@@ -8,6 +8,7 @@ import ResourcePage from './components/resources/ResourcePage.jsx'
 import Experiments from './pages/Experiments.jsx'
 import ExperimentPage from './pages/ExperimentPage.jsx'
 import SubExperimentPage from './pages/SubExperimentPage.jsx'
+import CloudLabPage from './pages/CloudLabPage.jsx'
 import Projects from './pages/Projects.jsx'
 import StudentPage from './pages/StudentPage.jsx'
 
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="experiments" element={<Experiments />} />
         <Route path="experiment/:id" element={<ExperimentPage />} />
         <Route path="experiment/:experiment/sub/:sub" element={<SubExperimentPage />} />
+        <Route path="cloud-lab/:id" element={<CloudLabPage />} />
         <Route path="projects" element={<Projects />} />
         <Route path="student" element={<StudentPage />} />
         {pages.map(([path, title, desc, ep, empty]) => (

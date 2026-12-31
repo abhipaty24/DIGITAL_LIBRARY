@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Plus, Search } from 'lucide-react'
 import { getAllExperiments, mkSub } from '../data/experiments.js'
+import { cloudLabs, readProgress } from '../data/cloudLabs/index.js'
 import CompilerPanel from '../components/CompilerPanel.jsx'
 
 const starterCode = {
@@ -28,6 +29,9 @@ export default function Experiments() {
       JSON.stringify([e.id, e.name, e.description, ...(e.subExperiments || []).map((s) => s.name)]).toLowerCase().includes(query)
     )
   }, [all, q])
+
+  const progress = readProgress()
+  const cloudList = cloudLabs.filter((e) => `cloud computing lab ${e.id} ${e.title} ${e.description}`.toLowerCase().includes(q.toLowerCase()))
 
   const save = () => {
     const n = (document.getElementById('a_n').value || '').trim().padStart(2, '0')
@@ -113,13 +117,36 @@ export default function Experiments() {
             </article>
           ))}
         </div>
-        {list.length === 0 && (
+        {list.length === 0 && cloudList.length === 0 && (
           <div className="card empty-card">
             <b>No experiments found</b>
             <p className="muted">Try another keyword.</p>
           </div>
         )}
       </section>
+
+      {cloudList.length > 0 && (
+        <section className="section-block">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">CLOUD COMPUTING / COURSE CONTENT</span>
+              <h2>Cloud Computing Lab</h2>
+              <p className="muted">Practical experiments with procedure, screenshots and viva questions.</p>
+            </div>
+          </div>
+          <div className="experiments-grid">
+            {cloudList.map((e) => (
+              <article key={e.id} className="card experiment-card">
+                <span className="tag">LAB {e.id}</span>
+                <h3>{e.title}</h3>
+                <p className="muted">{e.description}</p>
+                <p className="muted">{progress[e.id]?.done ? '✓ Completed' : 'Not completed'}{progress[e.id]?.bookmark ? ' · ★ Bookmarked' : ''}</p>
+                <Link className="btn sm" to={`/cloud-lab/${e.id}`}>Open Experiment</Link>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {open && (
         <div className="modal open" onClick={(e) => { if (e.target.classList.contains('modal')) setOpen(false) }}>
