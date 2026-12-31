@@ -112,7 +112,7 @@ function Experiment({ index }) {
 
   return (
     <div className="experiment-detail cloud-lab" ref={root}>
-      <Link className="btn ghost sm cl-noprint" to="/experiments"><ArrowLeft size={15} /> Experiments</Link>
+      <Link className="btn ghost sm cl-noprint" to="/experiments?subject=cloud-computing"><ArrowLeft size={15} /> Experiments</Link>
 
       <div className="experiment-header">
         <span className="tag">Cloud Computing Lab / LAB {lab.id}</span>
